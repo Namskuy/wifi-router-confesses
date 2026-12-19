@@ -1,10 +1,14 @@
 // One Line: Your Wi-Fi Router Finally Confesses
-// Writes the single confession line to entry.txt in the output directory.
+// Tier-check v2: the router is an informant. It dies at 11:47 to
+// report three years of Greg's searches to Detective Ruiz, and
+// tonight's search — how to dispose of a router — is the newest
+// evidence. 149 characters, one line, gate 1-280. Die, then dispose:
+// the callback is the router's self-preservation, confessed.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const LINE =
-  "I don't die at 11:47; I go home to Mrs. Chen in 4B, who calls me Biscuit and never unplugs me to 'see if that helps.'";
+  "214 movie nights in, I die at 11:47 to report to Detective Ruiz: three years of your searches, Greg — tonight you typed 'how to dispose of a router.'";
 
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
@@ -23,3 +27,4 @@ const written = readFileSync(entryPath, "utf8");
 if (written !== LINE) {
   throw new Error("entry.txt read-back does not match the confession line");
 }
+console.log(`wifi-router: ${chars} chars written to ${outputDir}`);
